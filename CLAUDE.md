@@ -31,8 +31,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `todos.json`: 할 일 목록이 저장되는 파일이에요. 개인적인 할 일이 들어 있어서 `.gitignore`에 넣었어요 (git에 올리지 않아요).
 - `pyproject.toml`, `uv.lock`: 프로젝트 정보와 설치한 패키지 목록이에요. 설치한 패키지는 `rich` 하나예요.
 - `.python-version`: 파이썬 3.15를 써요.
-- `README.md`: 비어 있어요.
-- `.git`, `.gitignore`: `uv init`이 git 저장소도 함께 만들었어요. 아직 커밋은 없어요.
+- `README.md`: GitHub에 보이는 프로그램 소개, 기능, uv로 설치하고 실행하는 방법이에요. 기능을 바꾸면 여기도 함께 고쳐요.
+- `.git`, `.gitignore`: `uv init`이 git 저장소도 함께 만들었어요. GitHub 공개 저장소 `northblackbear/vibe-todo`(origin)에 올려요.
 
 ## 데이터 저장 방식 (todos.json)
 
