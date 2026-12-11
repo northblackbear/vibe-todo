@@ -36,6 +36,7 @@ def show_menu():
     print("3. 완료")
     print("4. 삭제")
     print("5. 종료")
+    print("6. 검색")
 
 
 def show_todos(todos):
@@ -123,6 +124,43 @@ def delete_todo(todos):
     print(f"'{todo['title']}'을(를) 지웠어요.")
 
 
+def search_todos(todos):
+    """검색어가 제목에 들어간 할 일만 표로 보여 줘요."""
+    if len(todos) == 0:
+        print("할 일이 아직 없어요.")
+        return
+
+    keyword = input("검색어를 입력하세요: ").strip()
+    if keyword == "":
+        print("빈 검색어로는 찾을 수 없어요.")
+        return
+
+    table = Table(title=f"'{escape(keyword)}' 검색 결과")
+    table.add_column("번호")
+    table.add_column("상태")
+    table.add_column("할 일")
+
+    # 번호는 전체 목록에서의 번호 그대로 보여 줘요. 그래야 완료나 삭제할 때 같은 번호를 쓸 수 있어요.
+    number = 1
+    found_count = 0
+    for todo in todos:
+        if keyword in todo["title"]:
+            if todo["done"]:
+                status = "[green]완료[/green]"
+            else:
+                status = "미완료"
+            table.add_row(str(number), status, escape(todo["title"]))
+            found_count = found_count + 1
+        number = number + 1
+
+    if found_count == 0:
+        print(f"'{keyword}'이(가) 들어간 할 일이 없어요.")
+        return
+
+    console.print(table)
+    print(f"{found_count}개를 찾았어요.")
+
+
 def main():
     """5번(종료)을 고를 때까지 메뉴를 반복해요."""
     todos = load_todos()
@@ -142,8 +180,10 @@ def main():
         elif choice == "5":
             print("프로그램을 끝낼게요. 안녕히 가세요!")
             break
+        elif choice == "6":
+            search_todos(todos)
         else:
-            print("1부터 5 사이의 번호를 골라 주세요.")
+            print("1부터 6 사이의 번호를 골라 주세요.")
 
 
 if __name__ == "__main__":
