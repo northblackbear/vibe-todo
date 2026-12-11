@@ -10,13 +10,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로그램 기능
 
-`uv run main.py`로 실행하면 메뉴가 나오고, 5번(종료)을 고를 때까지 반복해요. 메뉴에 없는 값을 넣으면 "1부터 5 사이의 번호를 골라 주세요."라고 알려 줘요.
+`uv run main.py`로 실행하면 메뉴가 나오고, 5번(종료)을 고를 때까지 반복해요. 메뉴에 없는 값을 넣으면 "1부터 6 사이의 번호를 골라 주세요."라고 알려 줘요.
 
 1. 목록 보기: `show_todos()`가 `rich` 패키지로 번호, 상태, 할 일 세 칸짜리 표를 그려요. 완료된 할 일은 상태 칸의 "완료" 글자만 초록색(`[green]완료[/green]`)이에요. 제목은 `escape()`로 감싸서 `[ ]` 같은 글자도 그대로 보여요. 할 일이 없으면 "할 일이 아직 없어요."라고 말해요.
 2. 추가: 제목을 입력받아 새 할 일을 넣어요. 빈 제목은 넣지 않아요.
 3. 완료: 표를 보여 주고 번호를 입력받아 그 할 일을 완료로 바꿔요.
 4. 삭제: 표를 보여 주고 번호를 입력받아 그 할 일을 지워요.
 5. 종료
+6. 검색: `search_todos()`가 검색어를 입력받아 제목에 그 검색어가 들어간 할 일만 표로 보여 줘요. 번호는 전체 목록의 번호 그대로라서 3번, 4번에서 바로 쓸 수 있어요. 빈 검색어는 받지 않고, 찾은 게 없으면 알려 줘요. 영어는 대소문자를 구분해요.
 
 번호 입력은 `ask_number()`가 확인해요. 숫자가 아니거나 목록에 없는 번호면 -1을 돌려주고, 그러면 아무것도 바꾸지 않아요. 1번, 3번, 4번 모두 같은 `show_todos()` 표를 써요.
 
@@ -26,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 2026-12-11에 빈 폴더에서 `uv init --no-package`로 만들었어요.
 
-- `main.py`: 프로그램 코드 전부가 여기 있어요. 함수: `load_todos`, `save_todos`, `show_menu`, `show_todos`, `ask_number`, `add_todo`, `complete_todo`, `delete_todo`, `main`.
+- `main.py`: 프로그램 코드 전부가 여기 있어요. 함수: `load_todos`, `save_todos`, `show_menu`, `show_todos`, `ask_number`, `add_todo`, `complete_todo`, `delete_todo`, `search_todos`, `main`.
 - `todos.json`: 할 일 목록이 저장되는 파일이에요. 개인적인 할 일이 들어 있어서 `.gitignore`에 넣었어요 (git에 올리지 않아요).
 - `pyproject.toml`, `uv.lock`: 프로젝트 정보와 설치한 패키지 목록이에요. 설치한 패키지는 `rich` 하나예요.
 - `.python-version`: 파이썬 3.15를 써요.
